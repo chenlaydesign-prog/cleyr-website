@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLEYR™ — CLARITY IN LAYERS. | 層境模組化桌面工作台</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FFFFFF',
+            studio: '#F5F5F3',
+            frame: '#F3F3F1',
+            ink: '#111111',
+            muted: '#6E6E6E',
+            subtle: '#9A9A9A',
+            hairline: '#E8E8E6',
+          },
+          letterSpacing: {
+            brand: '0.22em',
+            slogan: '0.16em',
+            meta: '0.08em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Swiss-Korean Gallery Styling */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', 'Helvetica Neue', 'Noto Sans TC', sans-serif;
+    }
+
+    /* Subtle fade-in for view transitions */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom minimal scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D8D4;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A8A4;
+    }
+
+    /* Hairline table cells */
+    .meta-cell {
+      border-bottom: 1px solid #E8E8E6;
+      padding: 14px 0;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] selection:bg-[#111111] selection:text-white">
+
+  <!-- ==================== FIXED MINIMAL HEADER (68px) ==================== -->
+  <header class="fixed top-0 left-0 right-0 h-[68px] bg-white/95 backdrop-blur-sm border-b border-[#E8E8E6] z-40">
+    <div class="max-w-[1360px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
+      <!-- Left: Brand Wordmark -->
+      <button onclick="navigateTo('works')" class="text-left group focus:outline-none py-2">
+        <span class="text-[15px] md:text-[16px] font-medium tracking-[0.24em] text-[#111111] group-hover:opacity-60 transition-opacity">
+          CLEYR<sup class="text-[9px] tracking-normal ml-0.5 font-normal">™</sup>
+        </span>
+      </button>
+
+      <!-- Right: Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-9 text-[13px] tracking-[0.04em]">
+        <button onclick="navigateTo('works')" data-nav="works" class="nav-link py-1 text-[#6E6E6E] hover:text-[#111111] transition-colors">
+          Works
+        </button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-link py-1 text-[#6E6E6E] hover:text-[#111111] transition-colors">
+          About
+        </button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link py-1 text-[#6E6E6E] hover:text-[#111111] transition-colors">
+          Contact
+        </button>
+
+        <span class="h-3.5 w-[1px] bg-[#E8E8E6]"></span>
+
+        <!-- Bilingual Switcher -->
+        <button onclick="toggleLanguage()" id="lang-toggle-desktop" class="text-[12px] tracking-[0.06em] text-[#6E6E6E] hover:text-[#111111] transition-colors py-1">
+          <span id="lang-zh-label" class="font-medium text-[#111111]">中文</span>
+          <span class="mx-1 text-[#CCCCCC]">/</span>
+          <span id="lang-en-label">EN</span>
+        </button>
+
+        <!-- Studio CMS Trigger -->
+        <button onclick="openCMS('form')" class="px-3.5 py-1.5 text-[12px] tracking-[0.04em] border border-[#111111]/20 rounded-md hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all">
+          + Studio CMS
+        </button>
+      </nav>
+
+      <!-- Mobile Right Controls -->
+      <div class="flex md:hidden items-center gap-3">
+        <button onclick="toggleLanguage()" class="text-[12px] text-[#6E6E6E] px-2 py-1 border border-[#E8E8E6] rounded">
+          <span id="lang-mobile-label">中文 / EN</span>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 text-[#111111]">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#E8E8E6] px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-[14px]">
+        <button onclick="navigateTo('works'); toggleMobileMenu(false)" class="text-left py-1 text-[#111111]">Works</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false)" class="text-left py-1 text-[#111111]">About</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu(false)" class="text-left py-1 text-[#111111]">Contact</button>
+      </div>
+      <div class="pt-3 border-t border-[#E8E8E6]">
+        <button onclick="openCMS('form'); toggleMobileMenu(false)" class="w-full py-2.5 text-[13px] border border-[#111111] rounded-md text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
+          + Studio CMS (新增款式／管理篇幅)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-root" class="pt-[68px] min-h-screen">
+    <!-- Dynamic View Injected Here -->
+  </main>
+
+  <!-- ==================== PERSISTENT MINIMAL FOOTER ==================== -->
+  <footer class="border-t border-[#E8E8E6] bg-white mt-24">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-14 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 text-[13px]">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="text-[14px] font-medium tracking-[0.22em] text-[#111111]">CLEYR™</div>
+          <p class="text-[#6E6E6E] leading-relaxed max-w-sm" data-i18n="footerTagline">
+            CLARITY IN LAYERS. 以層序，致澄明。<br />
+            Modular desktop architecture handcrafted in Hsinchu, Taiwan.
+          </p>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="md:col-span-4 space-y-2.5">
+          <div class="text-[11px] uppercase tracking-[0.12em] text-[#9A9A9A]" data-i18n="contactUs">Contact us</div>
+          <div>
+            <button onclick="copyText('studio@cleyr.tw', currentLang === 'zh' ? '已複製 studio@cleyr.tw' : 'Copied studio@cleyr.tw')" class="text-[#111111] hover:opacity-60 transition-opacity underline underline-offset-4 decoration-[#E8E8E6] hover:decoration-[#111111]">
+              studio@cleyr.tw
+            </button>
+          </div>
+          <div class="text-[#6E6E6E]" data-i18n="studioLocation">Hsinchu Studio, Taiwan</div>
+        </div>
+
+        <!-- Social Column -->
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="text-[11px] uppercase tracking-[0.12em] text-[#9A9A9A]" data-i18n="followUs">Follow us</div>
+          <div class="flex flex-col space-y-1.5 text-[#111111]">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:opacity-55 transition-opacity w-fit">Instagram</a>
+            <a href="https://threads.net" target="_blank" rel="noopener" class="hover:opacity-55 transition-opacity w-fit">Threads</a>
+            <a href="https://behance.net" target="_blank" rel="noopener" class="hover:opacity-55 transition-opacity w-fit">Behance</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-[#E8E8E6] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] text-[#9A9A9A] tracking-[0.04em]">
+        <div>© 2026 CLEYR Studio™. All rights reserved.</div>
+        <div>Designed by ChenLay · Hsinchu, Taiwan</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STUDIO CMS DRAWER (RIGHT SLIDE-OVER) ==================== -->
+  <div id="cms-backdrop" onclick="closeCMS()" class="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
+
+  <aside id="cms-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-2xl bg-white z-50 shadow-2xl border-l border-[#E8E8E6] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- CMS Header -->
+    <div class="px-6 py-5 border-b border-[#E8E8E6] flex items-center justify-between shrink-0">
+      <div>
+        <div class="text-[14px] font-medium tracking-[0.12em] uppercase">CLEYR Studio CMS</div>
+        <div class="text-[12px] text-[#6E6E6E] mt-0.5">自行新增顏色款式、上傳實拍照片與管理篇幅</div>
+      </div>
+      <button onclick="closeCMS()" class="p-2 text-[#6E6E6E] hover:text-[#111111] rounded-md hover:bg-[#F5F5F3] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- CMS Tabs -->
+    <div class="px-6 border-b border-[#E8E8E6] flex gap-6 text-[13px] shrink-0 bg-[#FAFAFA]">
+      <button onclick="switchCMSTab('form')" id="cms-tab-form" class="py-3 border-b-2 border-[#111111] text-[#111111] font-medium">
+        新增 / 編輯款式
+      </button>
+      <button onclick="switchCMSTab('manage')" id="cms-tab-manage" class="py-3 border-b-2 border-transparent text-[#6E6E6E] hover:text-[#111111]">
+        管理現有款式 (<span id="cms-count">5</span>)
+      </button>
+      <button onclick="switchCMSTab('export')" id="cms-tab-export" class="py-3 border-b-2 border-transparent text-[#6E6E6E] hover:text-[#111111]">
+        匯出備份 / 上架
+      </button>
+    </div>
+
+    <!-- CMS Body -->
+    <div class="flex-1 overflow-y-auto p-6">
+
+      <!-- TAB 1: ADD / EDIT FORM -->
+      <form id="cms-form-panel" onsubmit="handleCMSSave(event)" class="space-y-6">
+        <input type="hidden" id="cms-id" value="" />
+
+        <div class="flex items-center justify-between bg-[#F6F6F5] px-4 py-3 rounded-lg">
+          <span id="cms-form-mode-label" class="text-[12px] font-medium text-[#111111]">新增作品 / 顏色款式</span>
+          <button type="button" onclick="resetCMSForm()" class="text-[12px] text-[#6E6E6E] hover:text-[#111111] underline">
+            清空重填
+          </button>
+        </div>
+
+        <!-- Titles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Title (English) *</label>
+            <input id="cms-title-en" type="text" required placeholder="STUDIO 900 — Moss Green" class="w-full px-3 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">標題 (中文) *</label>
+            <input id="cms-title-zh" type="text" required placeholder="STUDIO 900 — 苔蘚綠" class="w-full px-3 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+        </div>
+
+        <!-- Category / Year / Status / Edition -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Collection</label>
+            <select id="cms-category" onchange="updateCMSPreview()" class="w-full px-2.5 py-2 text-[13px] border border-[#E8E8E6] rounded-md bg-white focus:outline-none focus:border-[#111111]">
+              <option value="Studio">Studio</option>
+              <option value="Heritage">Heritage</option>
+              <option value="Modular">Modular</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Year</label>
+            <input id="cms-year" type="text" value="2026" class="w-full px-2.5 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Status</label>
+            <select id="cms-status" class="w-full px-2.5 py-2 text-[13px] border border-[#E8E8E6] rounded-md bg-white focus:outline-none focus:border-[#111111]">
+              <option value="Available">Available</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Edition</label>
+            <input id="cms-edition" type="text" value="30 PCS" placeholder="30 PCS" class="w-full px-2.5 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+        </div>
+
+        <!-- Color & Finish + Live SVG Preview -->
+        <div class="p-4 border border-[#E8E8E6] rounded-lg space-y-4">
+          <div class="text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E]">Surface Finish & Live Preview (檯面色彩即時預覽)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-[#6E6E6E] mb-1">HEX Color</label>
+              <div class="flex items-center gap-2">
+                <input id="cms-color-hex" type="color" value="#6C7A6B" oninput="syncColorText(); updateCMSPreview()" class="w-9 h-9 p-0.5 border border-[#E8E8E6] rounded cursor-pointer bg-white" />
+                <input id="cms-color-hex-text" type="text" value="#6C7A6B" oninput="syncColorPicker(); updateCMSPreview()" class="w-full px-2.5 py-1.5 text-[13px] font-mono border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#6E6E6E] mb-1">Finish Name (EN / 中文)</label>
+              <input id="cms-color-name" type="text" placeholder="Moss Green / 苔蘚綠" class="w-full px-2.5 py-1.5 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#6E6E6E] mb-1">Material Code</label>
+              <input id="cms-color-code" type="text" placeholder="LV7480UM" class="w-full px-2.5 py-1.5 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+            </div>
+          </div>
+
+          <!-- Live Mini Preview Box -->
+          <div id="cms-live-preview" class="w-full aspect-[16/9] bg-[#F3F3F1] rounded-md overflow-hidden flex items-center justify-center">
+            <!-- Dynamic SVG or Uploaded Image -->
+          </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Dimensions</label>
+            <input id="cms-dimensions" type="text" value="900 × 315 × 70 mm" class="w-full px-3 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">Materials</label>
+            <input id="cms-materials" type="text" value="18mm European Birch Plywood, Matte Laminate" class="w-full px-3 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+          </div>
+        </div>
+
+        <!-- Hero Image Upload / URL -->
+        <div class="space-y-2">
+          <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E]">Hero Photo (選填：上傳實拍圖或貼上網址，留空則自動顯示建築線稿渲染)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="cms-hero-url" type="text" oninput="updateCMSPreview()" placeholder="https://... 或由右側上傳本機照片" class="flex-1 px-3 py-2 text-[13px] border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]" />
+            <label class="px-3.5 py-2 text-[12px] border border-[#111111] rounded-md cursor-pointer hover:bg-[#111111] hover:text-white transition-colors text-center shrink-0">
+              上傳本機照片
+              <input type="file" accept="image/*" class="hidden" onchange="handleHeroFileUpload(event)" />
+            </label>
+            <button type="button" onclick="clearHeroImage()" class="px-3 py-2 text-[12px] border border-[#E8E8E6] rounded-md text-[#6E6E6E] hover:text-[#111111] shrink-0">
+              清除
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Copy -->
+        <div class="space-y-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">中文介紹篇幅（空行分段）</label>
+            <textarea id="cms-copy-zh" rows="5" placeholder="輸入產品與色彩款式的中文設計介紹..." class="w-full px-3 py-2.5 text-[13px] leading-relaxed border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E] mb-1.5">English Editorial Copy (Blank line between paragraphs)</label>
+            <textarea id="cms-copy-en" rows="5" placeholder="Enter English editorial description..." class="w-full px-3 py-2.5 text-[13px] leading-relaxed border border-[#E8E8E6] rounded-md focus:outline-none focus:border-[#111111]"></textarea>
+          </div>
+        </div>
+
+        <!-- Additional Gallery Blocks -->
+        <div class="space-y-3 pt-2 border-t border-[#E8E8E6]">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] uppercase tracking-[0.08em] text-[#6E6E6E]">Additional Gallery Blocks (細節圖集)</label>
+            <button type="button" onclick="addCMSGalleryRow()" class="text-[12px] text-[#111111] underline hover:opacity-60">+ 新增一張細節圖</button>
+          </div>
+          <div id="cms-gallery-list" class="space-y-3">
+            <!-- Dynamic gallery rows -->
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-4 border-t border-[#E8E8E6] flex items-center justify-end gap-3">
+          <button type="button" onclick="closeCMS()" class="px-5 py-2.5 text-[13px] text-[#6E6E6E] hover:text-[#111111]">取消</button>
+          <button type="submit" class="px-6 py-2.5 text-[13px] bg-[#111111] text-white rounded-md hover:opacity-85 transition-opacity">
+            儲存並即時更新網站
+          </button>
+        </div>
+      </form>
+
+      <!-- TAB 2: MANAGE ENTRIES -->
+      <div id="cms-manage-panel" class="hidden space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E8E8E6]">
+          <p class="text-[12px] text-[#6E6E6E]">點擊「複製為新色」可快速以現有規格建立新的顏色款式。</p>
+          <button onclick="showResetConfirm()" class="text-[12px] text-[#9A9A9A] hover:text-red-600 underline">重設為預設資料</button>
+        </div>
+
+        <!-- Inline Reset Confirmation -->
+        <div id="reset-confirm-box" class="hidden p-3.5 bg-[#F6F6F5] border border-[#E8E8E6] rounded-md flex items-center justify-between text-[12px]">
+          <span>確定要恢復為最初的 5 筆預設作品？</span>
+          <div class="flex gap-2">
+            <button onclick="hideResetConfirm()" class="px-3 py-1 border border-[#E8E8E6] bg-white rounded">取消</button>
+            <button onclick="resetAllData()" class="px-3 py-1 bg-[#111111] text-white rounded">確定重設</button>
+          </div>
+        </div>
+
+        <div id="cms-manage-list" class="divide-y divide-[#E8E8E6]">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- TAB 3: EXPORT / DEPLOY -->
+      <div id="cms-export-panel" class="hidden space-y-6">
+        <div class="p-5 bg-[#F6F6F5] rounded-lg space-y-3">
+          <h3 class="text-[14px] font-medium">1. 匯出 / 匯入 JSON 備份</h3>
+          <p class="text-[12px] text-[#6E6E6E] leading-relaxed">
+            你在瀏覽器中新增的所有顏色款式與照片都會自動儲存在本機 (localStorage)。你可以隨時下載 JSON 備份，或在其他電腦匯入還原。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="exportJSON()" class="px-4 py-2 text-[12px] bg-[#111111] text-white rounded-md hover:opacity-85">
+              下載 cleyr-catalog.json
+            </button>
+            <label class="px-4 py-2 text-[12px] border border-[#111111] rounded-md cursor-pointer hover:bg-[#111111] hover:text-white transition-colors">
+              匯入 JSON 還原
+              <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="p-5 border border-[#E8E8E6] rounded-lg space-y-3">
+          <h3 class="text-[14px] font-medium">2. 永久上架至 GitHub Pages / Netlify / Vercel</h3>
+          <p class="text-[12px] text-[#6E6E6E] leading-relaxed">
+            不需要任何後端資料庫！點擊下方按鈕複製最新的 <code class="bg-[#F5F5F3] px-1.5 py-0.5 rounded">INITIAL_WORKS</code> 程式碼，直接貼上取代這個 HTML 檔案裡的同名稱區塊，即可永久發佈你新增的所有款式。
+          </p>
+          <button onclick="copyJSDataArray()" class="px-4 py-2 text-[12px] border border-[#111111] rounded-md hover:bg-[#111111] hover:text-white transition-colors">
+            複製 Ready-to-Paste JS 資料陣列
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ==================== SUBTLE TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#111111] text-white text-[12px] tracking-[0.04em] px-5 py-2.5 rounded-full opacity-0 pointer-events-none transition-all duration-300 z-[60]">
+    Saved
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. INITIAL PRE-POPULATED AUTHENTIC CLEYR DATA (5 ENTRIES)
+    // =========================================================================
+    const INITIAL_WORKS = [
+      {
+        id: 'studio-900-cloudy-grey',
+        titleEn: 'STUDIO 900 — Cloudy Grey',
+        titleZh: 'STUDIO 900 — 沉靜灰',
+        category: 'Studio',
+        year: '2026',
+        status: 'Available',
+        edition: '30 PCS',
+        colorHex: '#D6D5D0',
+        colorName: 'Cloudy Grey / 沉靜灰',
+        colorCode: 'LV7286D',
+        dimensions: '900 × 315 × 70 mm',
+        materials: '18mm European Birch Plywood, High-Wear Matte Laminate',
+        heroImage: '',
+        copyZh: `STUDIO 900 是台灣設計品牌 CLEYR 層境開發的模組化桌面工作台，亦為旗下 Studio 系列的首發之作。CLEYR 由設計師 ChenLay 創立，延續三代傳統神桌木作對結構端正與平穩承重的苛求，將傳統大木作的造物秩序轉譯為支撐當代數位創作的桌面架構。
+
+這座工作台以材料穩定性與高強度工作流為核心進行精密設計。基底選用 18mm 歐洲原生樺木積層材，透過縱橫交錯的高壓層疊抵消天然木質受溫濕度影響的形變應力，並於頂面壓合高抗磨消光美耐板，以從容應對日常鍵鼠摩擦與高溫器物接觸。桌板四周不以封邊修飾，刻意保留樺木真實的多層積層斷面，經由手工分層推修 R9 圓角、三階砂紙細磨至 400 號與三道天然護木油推塗，使理性結構保有溫潤的手感細節。
+
+雙側內斜腳柱將螢幕重量導向中央承載區，確保長期負重下依然平整挺直；前緣微幅展開的幾何開口為全尺寸鍵盤釋放出順暢的滑入動線，腳柱外側則自然構成兩處視覺盲區，將集線器、硬碟與線材隱於視線之外。桌板底部銑有 3mm 跑道形定位母槽並內嵌磁吸結構，腳座頂端直接嵌入槽壁抵消水平側向剪力，在實現免工具穩固組裝的同時，也為未來替換不同高度或電子擴充腳座預留標準化介面。Studio 系列維持純粹的原色樺木骨骼，並於每期推出不同色彩的消光檯面，首發款式以沉靜灰（Cloudy Grey）登場。
+
+STUDIO 900 由 ChenLay 設計，於 2026 年在 CLEYR 品牌下正式發表，每件作品皆於新竹工作室手工完熟。工作台底部沉頭嵌入獨立編號背印銘牌，每一色彩僅限量製作 30 件並於售罄後封存，為每一段傾注於細節的專注留下實體座標。`,
+        copyEn: `CLEYR developed the STUDIO 900 as the debut product of its Studio Collection. Founded by designer ChenLay, CLEYR translates three generations of traditional Taiwanese altar woodworking—defined by an uncompromising devotion to structural balance and precision—into modular desktop architecture for contemporary digital creators.
+
+The platform was meticulously engineered to balance material stability with the demands of intensive daily workflows. Its core is crafted from 18mm cross-laminated European birch plywood to counteract humidity-induced warping, topped with a high-wear matte laminate engineered to resist daily abrasion and heat. Leaving the multi-layered birch edges exposed, each board is hand-routed with an R9 radius, progressively hand-sanded up to 400 grit, and finished with three coats of natural oil, uniting architectural rigor with tactile warmth.
+
+Two inward-angled legs channel monitor load toward the central bearing zone to prevent sagging, while an expanded curved front opening allows full-size keyboards to slide effortlessly underneath. Behind the angled legs, outer triangular visual blind spots naturally conceal hubs, drives, and cables from frontal view. Beneath the deck, 3mm recessed elongated grooves pair with embedded magnets to form a tool-free, shear-resistant joint that ensures structural integrity while reserving a standardized interface for future modular leg expansions. Maintaining a consistent natural birch structure throughout, the Studio Collection introduces curated matte surface colors per release, debuting in Cloudy Grey.
+
+Designed by ChenLay and produced under the CLEYR brand, the STUDIO 900 launches in 2026. Hand-finished at the Hsinchu studio, each piece features a flush-mounted numbered plaque on its underside, strictly limited to 30 pieces per color edition and archived upon sell-out.`,
+        gallery: [
+          {
+            type: 'svg-edge',
+            image: '',
+            captionZh: '01 / 18mm 歐洲原生樺木積層斷面，經手工分層推修 R9 圓角與 400 號砂紙細磨。',
+            captionEn: '01 / Exposed 18mm European birch plywood layers, hand-routed R9 radius and sanded to 400 grit.'
+          },
+          {
+            type: 'svg-angle',
+            image: '',
+            captionZh: '02 / 雙側 20.4° 內斜腳柱將重心導向中央承載區，外側自然構成線材與集線器視覺盲區。',
+            captionEn: '02 / Inward-angled legs direct load to the center while forming outer visual blind spots for cables.'
+          },
+          {
+            type: 'svg-joint',
+            image: '',
+            captionZh: '03 / 底部 3mm 跑道形定位母槽與三顆交錯極性磁鐵，以物理槽壁抵消水平側向剪力。',
+            captionEn: '03 / 3mm elongated recessed groove with alternating-polarity magnets for shear-resistant locking.'
+          },
+          {
+            type: 'svg-plaque',
+            image: '',
+            captionZh: '04 / 底部沉頭嵌入獨立編號背印銘牌（NO. 01/30），每色限量 30 件售罄封存。',
+            captionEn: '04 / Flush-mounted numbered plaque on the underside, strictly limited to 30 pieces per color.'
+          }
+        ]
+      },
+      {
+        id: 'studio-900-snow-white',
+        titleEn: 'STUDIO 900 — Snow White',
+        titleZh: 'STUDIO 900 — 雪白',
+        category: 'Studio',
+        year: '2026',
+        status: 'Upcoming',
+        edition: '30 PCS',
+        colorHex: '#F2F1EC',
+        colorName: 'Snow White / 雪白',
+        colorCode: 'LV7224D',
+        dimensions: '900 × 315 × 70 mm',
+        materials: '18mm European Birch Plywood, High-Wear Matte Laminate',
+        heroImage: '',
+        copyZh: `STUDIO 900 雪白款（Snow White）專為追求極致明亮與純粹留白的數位工作空間而生。低反光超霧面雪白美耐板與 18mm 原色歐洲樺木積層斷面形成清透的材質對比，在自然光下呈現柔和的畫廊雕塑感。
+
+承襲 Studio 系列標準化結構，內斜雙腳將螢幕負重穩定導向中央，前緣微弧開口與底部 3mm 磁吸跑道槽確保免工具快拆與未來模組化腳座的完整相容性。每件皆於新竹工作室手工砂磨、三道護木油完熟，並嵌入獨立限量編號銘牌。`,
+        copyEn: `The STUDIO 900 Snow White edition is crafted for bright, gallery-like minimalist workspaces. Its ultra-matte white laminate contrasts cleanly against the warm, exposed 18mm European birch plywood edges, diffusing ambient light without harsh glare.
+
+Sharing the exact structural architecture of the Studio Collection, it features inward-angled load-bearing legs, an expanded keyboard clearance arc, and the patented 3mm magnetic shear-resistant groove for future modular leg upgrades. Hand-finished in Hsinchu and strictly limited to 30 numbered pieces.`,
+        gallery: [
+          {
+            type: 'svg-edge',
+            image: '',
+            captionZh: '01 / 雪白消光檯面與溫潤樺木多層斷面的俐落交界。',
+            captionEn: '01 / Crisp transition between matte Snow White laminate and warm birch layers.'
+          },
+          {
+            type: 'svg-plaque',
+            image: '',
+            captionZh: '02 / 限量 30 件獨立編號銘牌，售罄後永久封存此色號。',
+            captionEn: '02 / Individually numbered 30-piece edition, archived upon sell-out.'
+          }
+        ]
+      },
+      {
+        id: 'studio-900-graphite',
+        titleEn: 'STUDIO 900 — Graphite',
+        titleZh: 'STUDIO 900 — 石墨黑',
+        category: 'Studio',
+        year: '2026',
+        status: 'Upcoming',
+        edition: '30 PCS',
+        colorHex: '#3A3B3C',
+        colorName: 'Graphite / 石墨黑',
+        colorCode: 'LV7274D',
+        dimensions: '900 × 315 × 70 mm',
+        materials: '18mm European Birch Plywood, Anti-Glare Matte Laminate',
+        heroImage: '',
+        copyZh: `STUDIO 900 石墨黑（Graphite）為深色系剪輯室、音響工作站與夜間創作環境提供沉靜無干擾的視覺基底。消光石墨黑檯面有效吸收螢幕溢出光線，同時突顯周緣原色樺木積層的建築線條。
+
+結構延續 18mm 縱橫交錯樺木核心與 3mm 磁吸抗剪力底座介面，兼具抗刮耐高溫的日常實用性與溫潤手作邊緣觸感，限量製作 30 件並附獨立編號銘牌。`,
+        copyEn: `Engineered for dark-mode studios, color-grading suites, and nocturnal workflows, STUDIO 900 Graphite offers a low-reflectance matte surface that absorbs stray monitor glare while accentuating the natural birch edge profile.
+
+Built on the 18mm cross-laminated birch core with our 3mm shear-resistant magnetic interface, Graphite pairs industrial resilience with hand-oiled tactile warmth in a numbered edition of 30 pieces.`,
+        gallery: [
+          {
+            type: 'svg-edge',
+            image: '',
+            captionZh: '01 / 深邃石墨黑消光表面與原色樺木斷面的強烈幾何層次。',
+            captionEn: '01 / Deep Graphite matte surface contrasted with natural birch edge layers.'
+          },
+          {
+            type: 'svg-angle',
+            image: '',
+            captionZh: '02 / 內斜腳柱外側盲區，將深色工作站的線材與外接硬碟隱於無形。',
+            captionEn: '02 / Outer triangular blind spots cleanly conceal studio drives and cabling.'
+          }
+        ]
+      },
+      {
+        id: 'heritage-900-incense-cedar',
+        titleEn: 'HERITAGE 900 — Taiwan Incense Cedar',
+        titleZh: 'HERITAGE 900 — 台灣肖楠',
+        category: 'Heritage',
+        year: '2026',
+        status: 'Upcoming',
+        edition: 'Small Batch',
+        colorHex: '#8B6746',
+        colorName: 'Taiwan Incense Cedar / 台灣肖楠',
+        colorCode: 'Aged Solid Wood',
+        dimensions: '900 × 315 × 70 mm',
+        materials: 'Aged Taiwanese Incense Cedar (台灣肖楠老料), Natural Hardwax Oil',
+        heroImage: '',
+        copyZh: `HERITAGE 傳承系列源自 CLEYR 創辦人家族三代在新竹經營傳統神桌木作所留存的珍貴台灣原木老料。歷經數十年自然風乾的台灣肖楠木質緻密、色澤溫潤沉靜，並散發淡雅木香。
+
+我們不以傳統雕花束縛老料，而是以極簡當代幾何重新詮釋，保留底部標準化 3mm 磁吸跑道介面，讓承載半世紀家族記憶的台灣原木，以全新姿態挺立於現代創作者的桌面之上。`,
+        copyEn: `The Heritage Collection draws from decades-old Taiwanese timber preserved across three generations of the founder's family altar woodworking workshop in Hsinchu. Naturally air-dried Taiwan Incense Cedar offers dense grain, warm amber tones, and a subtle resinous aroma.
+
+Rather than ornamental carving, Heritage 900 honors the timber through restrained architectural geometry while maintaining full compatibility with CLEYR's standardized 3mm magnetic leg interface.`,
+        gallery: [
+          {
+            type: 'svg-edge',
+            image: '',
+            captionZh: '01 / 歷經數十年自然風乾的台灣肖楠老料，手工細磨呈現溫潤包漿光澤。',
+            captionEn: '01 / Decades-old air-dried Taiwan Incense Cedar, hand-sanded and oil-finished.'
+          },
+          {
+            type: 'svg-joint',
+            image: '',
+            captionZh: '02 / 傳統大木作結構思維與現代模組化磁吸介面的跨世代結合。',
+            captionEn: '02 / Traditional structural discipline meets modern modular magnetic joinery.'
+          }
+        ]
+      },
+      {
+        id: 'modular-architecture-magnetic-interface',
+        titleEn: 'MODULAR ARCHITECTURE — Magnetic Interface',
+        titleZh: 'MODULAR ARCHITECTURE — 模組化磁吸介面',
+        category: 'Modular',
+        year: '2026',
+        status: 'Available',
+        edition: 'Patent System',
+        colorHex: '#C4B9A5',
+        colorName: 'Standardized Joint / 專利模組介面',
+        colorCode: 'TW Utility Patent',
+        dimensions: '3mm Recessed Groove · 3-Magnet Array',
+        materials: 'Birch Core, Neodymium Magnets, 0.15mm Matte PC Film',
+        heroImage: '',
+        copyZh: `CLEYR 並非單純的靜態螢幕架，而是一套可隨工作流演進的模組化桌面架構。每張桌板底部皆精密銑有深度 3mm 的跑道形定位母槽，並於槽底直線嵌入三顆交錯極性強力磁鐵與 0.15mm 消光保護薄膜。
+
+組裝時，腳座頂端直接嵌入母槽，所有水平推擠的側向剪力皆由實體槽壁吸收，磁鐵則負責垂直鎖定與防呆自動歸位。透過這套標準化轉接介面，使用者未來無須更換桌板，即可自由替換不同高度腳座、實木腳座，或內建集線器、聲學喇叭與微型主機的電子擴充模組。`,
+        copyEn: `CLEYR is conceived not as a static shelf, but as an evolving desktop architecture. Beneath every deck, two 3mm recessed elongated grooves house three linearly arranged alternating-polarity magnets shielded beneath a 0.15mm matte protective film.
+
+When assembled, the leg's top profile seats directly into the groove walls to neutralize all lateral shear forces, while the magnetic array provides effortless, mistake-proof vertical locking. This standardized interface ensures every CLEYR deck remains forward-compatible with future height variants, solid-wood legs, and integrated electronic modules such as USB hubs and acoustic enclosures.`,
+        gallery: [
+          {
+            type: 'svg-joint',
+            image: '',
+            captionZh: '01 / 3mm 物理槽壁抗剪力＋三顆交錯極性磁鐵防錯位自動歸位剖面結構。',
+            captionEn: '01 / Cross-section of the 3mm shear-resistant groove and alternating-polarity magnets.'
+          },
+          {
+            type: 'svg-angle',
+            image: '',
+            captionZh: '02 / 通用轉接頂蓋系統，預留未來高度替換與後出線電子腳座擴充能力。',
+            captionEn: '02 / Universal adapter cap architecture enabling future height and electronic leg modules.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'cleyr_studio_works_v1';
+    let works = loadWorks();
+    let currentLang = 'zh'; // 'zh' or 'en'
+    let currentView = 'works'; // 'works' | 'detail' | 'about' | 'contact'
+    let currentFilter = 'All';
+    let activeWorkId = null;
+
+    function loadWorks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('Failed to load saved works:', e);
+      }
+      return JSON.parse(JSON.stringify(INITIAL_WORKS));
+    }
+
+    function saveWorks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(works));
+      } catch (e) {
+        showToast('儲存空間已滿，建議改用圖片網址或壓縮照片');
+      }
+    }
+
+    // =========================================================================
+    // 3. ARCHITECTURAL SVG STUDIO RENDERERS (DYNAMIC COLORWAY SUPPORT)
+    // =========================================================================
+    function renderProductSVG(item, isHero = false) {
+      const hex = item.colorHex || '#D6D5D0';
+      const isModular = item.category === 'Modular';
+      const isHeritage = item.category === 'Heritage';
+
+      // Modular System Exploded Underside Isometric SVG
+      if (isModular) {
+        return `
+          <svg viewBox="0 0 800 560" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="560" fill="#F3F3F1"/>
+            <!-- Soft studio ambient shadow -->
+            <ellipse cx="400" cy="430" rx="260" ry="42" fill="#000000" opacity="0.04"/>
+
+            <!-- Underside Board (Flipped Isometric) -->
+            <g transform="translate(0, -10)">
+              <!-- Board Thickness Edge (Birch Layers) -->
+              <path d="M 135 230 L 545 130 Q 570 124 590 134 L 665 174 Q 680 182 672 194 L 270 302 Q 245 308 225 298 L 138 250 Q 124 242 135 230 Z" fill="#D9C3A3" stroke="#111111" stroke-width="1.2"/>
+              <!-- Board Underside Surface -->
+              <path d="M 135 218 L 545 118 Q 570 112 590 122 L 665 162 Q 680 170 672 182 L 270 290 Q 245 296 225 286 L 138 238 Q 124 230 135 218 Z" fill="#E8D7BC" stroke="#111111" stroke-width="1.2"/>
+
+              <!-- Left 3mm Recessed Elongated Groove -->
+              <g transform="translate(262, 232) rotate(-18)">
+                <rect x="-11" y="-44" width="22" height="88" rx="11" fill="#2A2A2A" stroke="#111111" stroke-width="1"/>
+                <circle cx="0" cy="-26" r="4.5" fill="#777777"/>
+                <circle cx="0" cy="0" r="4.5" fill="#777777"/>
+                <circle cx="0" cy="26" r="4.5" fill="#777777"/>
+              </g>
+
+              <!-- Right 3mm Recessed Elongated Groove -->
+              <g transform="translate(555, 162) rotate(-8)">
+                <rect x="-11" y="-44" width="22" height="88" rx="11" fill="#2A2A2A" stroke="#111111" stroke-width="1"/>
+                <circle cx="0" cy="-26" r="4.5" fill="#777777"/>
+                <circle cx="0" cy="0" r="4.5" fill="#777777"/>
+                <circle cx="0" cy="26" r="4.5" fill="#777777"/>
+              </g>
+
+              <!-- Underside Numbered Plaque -->
+              <polygon points="392,168 432,158 440,164 400,174" fill="#111111"/>
+
+              <!-- Alignment Dashed Lines -->
+              <line x1="262" y1="265" x2="262" y2="355" stroke="#111111" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+              <line x1="555" y1="198" x2="555" y2="288" stroke="#111111" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+              <!-- Detached Left Modular Leg -->
+              <g transform="translate(262, 378) rotate(-18)">
+                <rect x="-11" y="-36" width="22" height="72" rx="11" fill="#D9C3A3" stroke="#111111" stroke-width="1.2"/>
+                <rect x="-8" y="-32" width="16" height="64" rx="8" fill="#1F1F1F"/>
+                <circle cx="0" cy="-20" r="3.5" fill="#999999"/>
+                <circle cx="0" cy="0" r="3.5" fill="#999999"/>
+                <circle cx="0" cy="20" r="3.5" fill="#999999"/>
+              </g>
+
+              <!-- Detached Right Modular Leg -->
+              <g transform="translate(555, 312) rotate(-8)">
+                <rect x="-11" y="-36" width="22" height="72" rx="11" fill="#D9C3A3" stroke="#111111" stroke-width="1.2"/>
+                <rect x="-8" y="-32" width="16" height="64" rx="8" fill="#1F1F1F"/>
+                <circle cx="0" cy="-20" r="3.5" fill="#999999"/>
+                <circle cx="0" cy="0" r="3.5" fill="#999999"/>
+                <circle cx="0" cy="20" r="3.5" fill="#999999"/>
+              </g>
+            </g>
+
+            <!-- Technical Spec Micro-Caption -->
+            <text x="400" y="510" text-anchor="middle" fill="#8A8A86" font-family="Inter, sans-serif" font-size="11" letter-spacing="2.2">
+              3MM SHEAR-RESISTANT GROOVE · 3-MAGNET LOCKING SYSTEM
+            </text>
+          </svg>
+        `;
+      }
+
+      // Standard STUDIO 900 / HERITAGE 900 3/4 Isometric Studio Render
+      const edgeFill = isHeritage ? '#735336' : '#DFCBB0';
+      const legFill = isHeritage ? '#66482E' : '#D4BE9E';
+      const legShade = isHeritage ? '#4E3622' : '#BFA886';
+
+      return `
+        <svg viewBox="0 0 800 560" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="topLight-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.06"/>
+            </linearGradient>
+            <filter id="softShadow-${item.id}" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="14"/>
+            </filter>
+          </defs>
+
+          <!-- Warm Gallery Studio Backdrop -->
+          <rect width="800" height="560" fill="#F3F3F1"/>
+
+          <!-- Ambient Soft Floor Shadow -->
+          <polygon points="150,355 570,225 685,295 275,435" fill="#000000" opacity="0.07" filter="url(#softShadow-${item.id})"/>
+
+          <!-- Tight Contact Shadows Under Legs -->
+          <ellipse cx="222" cy="348" rx="46" ry="9" fill="#000000" opacity="0.24" transform="rotate(-14 222 348)"/>
+          <ellipse cx="565" cy="272" rx="42" ry="8" fill="#000000" opacity="0.20" transform="rotate(-14 565 272)"/>
+
+          <!-- Right Inward-Angled Leg -->
+          <g>
+            <polygon points="528,232 586,214 592,262 534,280" fill="${legShade}"/>
+            <polygon points="586,214 600,221 604,268 592,262" fill="${legFill}"/>
+            <!-- EVA Foot Pad -->
+            <polygon points="534,277 592,259 604,265 604,269 592,263 534,281" fill="#1C1C1C"/>
+          </g>
+
+          <!-- Left Inward-Angled Leg -->
+          <g>
+            <polygon points="184,296 248,278 256,338 190,356" fill="${legFill}"/>
+            <polygon points="172,290 184,296 190,356 178,350" fill="${legShade}"/>
+            <!-- EVA Foot Pad -->
+            <polygon points="178,347 190,353 256,335 256,339 190,357 178,351" fill="#1C1C1C"/>
+          </g>
+
+          <!-- 18mm Exposed Birch Plywood Multi-Layer Edge (Front & Side Thickness) -->
+          <path d="M 118 272
+                   Q 116 286 132 295
+                   L 228 345
+                   Q 252 356 278 348
+                   L 670 226
+                   Q 688 220 688 206
+                   L 688 194
+                   L 118 260 Z"
+                fill="${edgeFill}" />
+
+          <!-- Subtle Birch Plywood Layer Striations (Only for Studio Birch Core) -->
+          ${!isHeritage ? `
+            <path d="M 121 281 L 232 338 Q 252 348 276 341 L 685 214" fill="none" stroke="#B59B78" stroke-width="1" opacity="0.65"/>
+            <path d="M 121 286 L 232 343 Q 252 353 276 346 L 685 219" fill="none" stroke="#9E8462" stroke-width="0.9" opacity="0.5"/>
+            <path d="M 121 290 L 232 347 Q 252 357 276 350 L 685 223" fill="none" stroke="#B59B78" stroke-width="0.8" opacity="0.6"/>
+          ` : ''}
+
+          <!-- Top Surface (Dynamic Colorway HEX) -->
+          <path d="M 132 254
+                   L 538 140
+                   Q 562 133 582 143
+                   L 676 188
+                   Q 694 197 674 205
+                   L 276 332
+                   Q 252 340 230 329
+                   L 130 278
+                   Q 112 268 132 254 Z"
+                fill="${hex}" />
+
+          <!-- Subtle Top Surface Studio Light Gradient -->
+          <path d="M 132 254
+                   L 538 140
+                   Q 562 133 582 143
+                   L 676 188
+                   Q 694 197 674 205
+                   L 276 332
+                   Q 252 340 230 329
+                   L 130 278
+                   Q 112 268 132 254 Z"
+                fill="url(#topLight-${item.id})" />
+
+          <!-- Subtle Top Edge Highlight -->
+          <path d="M 130 278 L 230 329 Q 252 340 276 332 L 674 205" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+
+          ${isHero ? `
+            <text x="400" y="518" text-anchor="middle" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">
+              ${(item.colorName || '').toUpperCase()} · ${item.colorCode || ''}
+            </text>
+          ` : ''}
+        </svg>
+      `;
+    }
+
+    function renderDetailSVG(type, colorHex = '#D6D5D0') {
+      if (type === 'svg-edge') {
+        return `
+          <svg viewBox="0 0 600 400" class="w-full h-full bg-[#F3F3F1]" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#F3F3F1"/>
+            <!-- Macro Cross-section of 18mm Birch + Matte Laminate + R9 Edge -->
+            <path d="M 80 150 L 420 150 Q 480 150 480 205 L 480 255 L 80 255 Z" fill="#DFCBB0"/>
+            <!-- Laminate Top Layer -->
+            <path d="M 80 140 L 420 140 Q 474 140 479 156 L 80 156 Z" fill="${colorHex}"/>
+            <!-- Birch Layers -->
+            <line x1="80" y1="172" x2="476" y2="172" stroke="#B79E7C" stroke-width="2.5"/>
+            <line x1="80" y1="188" x2="480" y2="188" stroke="#C9B292" stroke-width="2"/>
+            <line x1="80" y1="205" x2="480" y2="205" stroke="#A68B67" stroke-width="2.5"/>
+            <line x1="80" y1="222" x2="480" y2="222" stroke="#C9B292" stroke-width="2"/>
+            <line x1="80" y1="239" x2="480" y2="239" stroke="#B79E7C" stroke-width="2.5"/>
+            <!-- Dimension Callout -->
+            <line x1="515" y1="140" x2="515" y2="255" stroke="#111111" stroke-width="1"/>
+            <line x1="509" y1="140" x2="521" y2="140" stroke="#111111" stroke-width="1"/>
+            <line x1="509" y1="255" x2="521" y2="255" stroke="#111111" stroke-width="1"/>
+            <text x="530" y="202" fill="#111111" font-family="Inter, sans-serif" font-size="12" letter-spacing="1">18MM</text>
+            <text x="80" y="330" fill="#8A8A86" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.8">R9 HAND-ROUTED EDGE · 400 GRIT FINISH</text>
+          </svg>
+        `;
+      }
+      if (type === 'svg-angle') {
+        return `
+          <svg viewBox="0 0 600 400" class="w-full h-full bg-[#F3F3F1]" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#F3F3F1"/>
+            <!-- Top-Down Blueprint View of Inward Angled Legs & Blind Spots -->
+            <rect x="85" y="105" width="430" height="165" rx="22" fill="none" stroke="#111111" stroke-width="1.5"/>
+            <!-- Left & Right Blind Spot Triangles -->
+            <polygon points="95,120 155,120 115,255" fill="#111111" opacity="0.06" stroke="#111111" stroke-width="1" stroke-dasharray="4 3"/>
+            <polygon points="505,120 445,120 485,255" fill="#111111" opacity="0.06" stroke="#111111" stroke-width="1" stroke-dasharray="4 3"/>
+            <!-- Angled Leg Footprints -->
+            <g transform="translate(158, 188) rotate(-18)">
+              <rect x="-10" y="-62" width="20" height="124" rx="10" fill="#D9C3A3" stroke="#111111" stroke-width="1.4"/>
+            </g>
+            <g transform="translate(442, 188) rotate(18)">
+              <rect x="-10" y="-62" width="20" height="124" rx="10" fill="#D9C3A3" stroke="#111111" stroke-width="1.4"/>
+            </g>
+            <text x="300" y="192" text-anchor="middle" fill="#6E6E6E" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">KEYBOARD CLEARANCE</text>
+            <text x="300" y="330" text-anchor="middle" fill="#8A8A86" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.8">20.4° INWARD-ANGLED LOAD GEOMETRY</text>
+          </svg>
+        `;
+      }
+      if (type === 'svg-joint') {
+        return `
+          <svg viewBox="0 0 600 400" class="w-full h-full bg-[#F3F3F1]" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#F3F3F1"/>
+            <!-- Cross-Section of 3mm Groove + Magnet Locking -->
+            <path d="M 120 110 L 480 110 L 480 185 L 380 185 L 380 162 L 220 162 L 220 185 L 120 185 Z" fill="#DFCBB0" stroke="#111111" stroke-width="1.4"/>
+            <!-- Upper Magnet -->
+            <rect x="270" y="132" width="60" height="30" fill="#333333"/>
+            <!-- 0.15mm Film -->
+            <rect x="220" y="162" width="160" height="4" fill="#111111"/>
+            <!-- Leg Seated into Groove -->
+            <path d="M 222 168 L 378 168 L 368 295 L 232 295 Z" fill="#D4BE9E" stroke="#111111" stroke-width="1.4"/>
+            <!-- Lower Magnet -->
+            <rect x="270" y="168" width="60" height="30" fill="#333333"/>
+            <!-- Shear Arrows -->
+            <line x1="165" y1="173" x2="212" y2="173" stroke="#111111" stroke-width="1.2"/>
+            <line x1="435" y1="173" x2="388" y2="173" stroke="#111111" stroke-width="1.2"/>
+            <text x="300" y="345" text-anchor="middle" fill="#8A8A86" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.8">3MM GROOVE · SHEAR-RESISTANT MAGNETIC JOINT</text>
+          </svg>
+        `;
+      }
+      // Plaque
+      return `
+        <svg viewBox="0 0 600 400" class="w-full h-full bg-[#F3F3F1]" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="400" fill="#F3F3F1"/>
+          <rect x="145" y="145" width="310" height="96" rx="10" fill="#161616"/>
+          <text x="175" y="185" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" letter-spacing="4" font-weight="500">CLEYR™</text>
+          <text x="175" y="216" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">STUDIO 900 · 2026</text>
+          <text x="425" y="216" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.5">NO. 01/30</text>
+          <text x="300" y="325" text-anchor="middle" fill="#8A8A86" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.8">FLUSH-MOUNTED UNDERSIDE EDITION PLAQUE</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. VIEW RENDERERS (WORKS, DETAIL, ABOUT, CONTACT)
+    // =========================================================================
+    function renderCurrentView() {
+      const root = document.getElementById('app-root');
+      updateNavHighlight();
+      updateStaticTranslations();
+
+      if (currentView === 'works') {
+        root.innerHTML = renderWorksView();
+      } else if (currentView === 'detail') {
+        root.innerHTML = renderDetailView(activeWorkId);
+      } else if (currentView === 'about') {
+        root.innerHTML = renderAboutView();
+      } else if (currentView === 'contact') {
+        root.innerHTML = renderContactView();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderWorksView() {
+      const categories = ['All', 'Studio', 'Heritage', 'Modular'];
+      const filtered = currentFilter === 'All' ? works : works.filter(w => w.category === currentFilter);
+
+      const mastheadSub = currentLang === 'zh'
+        ? '以層序，致澄明。承襲三代傳統木作結構秩序，為當代數位創作者打造的模組化桌面架構。'
+        : 'Modular desktop architecture translating three generations of Taiwanese woodworking into contemporary studio order.';
+
+      return `
+        <section class="view-enter max-w-[1360px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-10">
+          <!-- Minimalist Masthead Strip -->
+          <div class="max-w-2xl pb-12 md:pb-16 border-b border-[#E8E8E6]">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-3">
+              ${currentLang === 'zh' ? 'CLEYR 層境 · 作品索引' : 'CLEYR STUDIO · INDEX'}
+            </div>
+            <h1 class="text-[24px] md:text-[34px] font-normal tracking-[0.1em] text-[#111111] leading-snug">
+              CLARITY IN LAYERS.
+            </h1>
+            <p class="mt-3.5 text-[14px] md:text-[15px] text-[#6E6E6E] leading-relaxed font-light">
+              ${mastheadSub}
+            </p>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="flex items-center justify-between flex-wrap gap-4 py-8">
+            <div class="flex items-center gap-7 text-[13px] tracking-[0.04em]">
+              ${categories.map(cat => `
+                <button onclick="setFilter('${cat}')" class="pb-1.5 transition-colors ${currentFilter === cat ? 'text-[#111111] border-b border-[#111111] font-medium' : 'text-[#9A9A9A] hover:text-[#111111]'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-[12px] text-[#9A9A9A] tracking-[0.04em]">
+              ${filtered.length} ${currentLang === 'zh' ? '件作品款式' : (filtered.length === 1 ? 'Edition' : 'Editions')}
+            </div>
+          </div>
+
+          <!-- Spacious 2-Column Gallery Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 mt-2">
+            ${filtered.map(item => {
+              const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+              const statusColor = item.status === 'Available'
+                ? 'text-[#111111]'
+                : (item.status === 'Archived' ? 'text-[#9A9A9A] line-through' : 'text-[#6E6E6E]');
+
+              return `
+                <article onclick="openWorkDetail('${item.id}')" class="group cursor-pointer">
+                  <!-- 4:3 Studio Frame -->
+                  <div class="w-full aspect-[4/3] bg-[#F3F3F1] overflow-hidden rounded-[2px] relative">
+                    ${item.heroImage
+                      ? `<img src="${item.heroImage}" alt="${title}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]" onerror="this.style.display='none'" />`
+                      : `<div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">${renderProductSVG(item, false)}</div>`
+                    }
+                  </div>
+
+                  <!-- Minimal Metadata Beneath Image -->
+                  <div class="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <h2 class="text-[15px] font-medium text-[#111111] group-hover:opacity-60 transition-opacity">
+                        ${title}
+                      </h2>
+                      <div class="mt-1 flex items-center gap-2 text-[12px] text-[#6E6E6E]">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${item.colorHex};"></span>
+                        <span>${item.category} Collection</span>
+                        <span class="text-[#CCCCCC]">·</span>
+                        <span>${item.colorCode || item.colorName}</span>
+                      </div>
+                    </div>
+
+                    <div class="text-right shrink-0 text-[12px] tracking-[0.04em]">
+                      <div class="text-[#6E6E6E]">${item.year} · ${item.edition}</div>
+                      <div class="mt-0.5 text-[11px] uppercase tracking-[0.08em] ${statusColor}">${item.status}</div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetailView(id) {
+      const idx = works.findIndex(w => w.id === id);
+      const item = works[idx] || works[0];
+      if (!item) return '';
+
+      const prevItem = works[(idx - 1 + works.length) % works.length];
+      const nextItem = works[(idx + 1) % works.length];
+
+      const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+      const copyText = currentLang === 'zh' ? (item.copyZh || item.copyEn) : (item.copyEn || item.copyZh);
+      const paragraphs = copyText.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+
+      // Find sibling editions in the same collection for the Color Switcher
+      const siblings = works.filter(w => w.category === item.category);
+
+      return `
+        <article class="view-enter max-w-[1360px] mx-auto px-6 md:px-12 pt-10 md:pt-14 pb-10">
+          <!-- Top Back Link & Quick Edit -->
+          <div class="flex items-center justify-between mb-8">
+            <button onclick="navigateTo('works')" class="text-[13px] text-[#6E6E6E] hover:text-[#111111] transition-colors inline-flex items-center gap-2">
+              <span>←</span>
+              <span>${currentLang === 'zh' ? '返回作品總覽' : 'Back to Works'}</span>
+            </button>
+
+            <button onclick="editWorkInCMS('${item.id}')" class="text-[12px] text-[#9A9A9A] hover:text-[#111111] transition-colors underline underline-offset-4">
+              ${currentLang === 'zh' ? '編輯此篇幅' : 'Edit Entry'}
+            </button>
+          </div>
+
+          <!-- Large 16:10 Hero Frame -->
+          <div class="w-full aspect-[16/10] bg-[#F3F3F1] overflow-hidden rounded-[2px]">
+            ${item.heroImage
+              ? `<img src="${item.heroImage}" alt="${title}" class="w-full h-full object-cover" />`
+              : renderProductSVG(item, true)
+            }
+          </div>
+
+          <!-- Title & Hairline Metadata Grid (Jiyoun Kim Studio Style) -->
+          <div class="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <!-- Left: Title & Spec Table -->
+            <div class="lg:col-span-5">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#9A9A9A]">
+                CLEYR / ${item.category} Collection
+              </div>
+              <h1 class="mt-2.5 text-[24px] md:text-[28px] font-medium tracking-[0.02em] text-[#111111]">
+                ${title}
+              </h1>
+
+              <!-- Hairline Bordered Metadata -->
+              <div class="mt-8 border-t border-[#E8E8E6] text-[13px]">
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '年份' : 'Year'}</span>
+                  <span class="text-[#111111] text-right">${item.year}</span>
+                </div>
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '飾面色彩' : 'Finish'}</span>
+                  <span class="text-[#111111] text-right inline-flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full border border-black/15 inline-block" style="background-color: ${item.colorHex};"></span>
+                    <span>${item.colorName} ${item.colorCode ? `(${item.colorCode})` : ''}</span>
+                  </span>
+                </div>
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '尺寸' : 'Dimensions'}</span>
+                  <span class="text-[#111111] text-right">${item.dimensions}</span>
+                </div>
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '材質' : 'Materials'}</span>
+                  <span class="text-[#111111] text-right max-w-[260px]">${item.materials}</span>
+                </div>
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '限量編號' : 'Edition'}</span>
+                  <span class="text-[#111111] text-right">${item.edition}</span>
+                </div>
+                <div class="meta-cell flex justify-between gap-4">
+                  <span class="text-[#9A9A9A]">${currentLang === 'zh' ? '狀態' : 'Status'}</span>
+                  <span class="text-[#111111] text-right uppercase text-[11px] tracking-[0.1em]">${item.status}</span>
+                </div>
+              </div>
+
+              <!-- Same-Collection Color Editions Switcher -->
+              ${siblings.length > 1 ? `
+                <div class="mt-8">
+                  <div class="text-[11px] uppercase tracking-[0.12em] text-[#9A9A9A] mb-3">
+                    ${currentLang === 'zh' ? '同系列色彩款式' : 'Color Editions'}
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    ${siblings.map(sib => `
+                      <button onclick="openWorkDetail('${sib.id}')" class="inline-flex items-center gap-2 px-3 py-1.5 text-[12px] rounded-full border transition-all ${sib.id === item.id ? 'border-[#111111] bg-[#111111] text-white' : 'border-[#E8E8E6] text-[#6E6E6E] hover:border-[#111111] hover:text-[#111111]'}">
+                        <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${sib.colorHex};"></span>
+                        <span>${(sib.colorName || sib.titleEn).split('/')[currentLang === 'zh' ? 1 : 0]?.trim() || sib.colorName}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right: Editorial Story Column -->
+            <div class="lg:col-span-7 lg:pl-6">
+              <div class="space-y-6 text-[15px] leading-[1.9] text-[#222222] font-light">
+                ${paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Gallery & Craftsmanship Details -->
+          ${item.gallery && item.gallery.length > 0 ? `
+            <div class="mt-20 pt-14 border-t border-[#E8E8E6]">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#9A9A9A] mb-8">
+                ${currentLang === 'zh' ? '工藝與結構細節' : 'Details & Craftsmanship'}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                ${item.gallery.map(g => `
+                  <figure class="space-y-3">
+                    <div class="w-full aspect-[3/2] bg-[#F3F3F1] overflow-hidden rounded-[2px]">
+                      ${g.image
+                        ? `<img src="${g.image}" alt="" class="w-full h-full object-cover" />`
+                        : renderDetailSVG(g.type || 'svg-edge', item.colorHex)
+                      }
+                    </div>
+                    <figcaption class="text-[12px] text-[#6E6E6E] leading-relaxed">
+                      ${currentLang === 'zh' ? (g.captionZh || g.captionEn || '') : (g.captionEn || g.captionZh || '')}
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Bottom Next / Previous Project Navigation -->
+          <div class="mt-24 pt-8 border-t border-[#E8E8E6] flex items-center justify-between text-[13px]">
+            <button onclick="openWorkDetail('${prevItem.id}')" class="text-left group">
+              <div class="text-[11px] uppercase tracking-[0.12em] text-[#9A9A9A]">← Previous</div>
+              <div class="mt-1 text-[#111111] group-hover:opacity-60 transition-opacity">
+                ${currentLang === 'zh' ? prevItem.titleZh : prevItem.titleEn}
+              </div>
+            </button>
+            <button onclick="openWorkDetail('${nextItem.id}')" class="text-right group">
+              <div class="text-[11px] uppercase tracking-[0.12em] text-[#9A9A9A]">Next →</div>
+              <div class="mt-1 text-[#111111] group-hover:opacity-60 transition-opacity">
+                ${currentLang === 'zh' ? nextItem.titleZh : nextItem.titleEn}
+              </div>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAboutView() {
+      const isZh = currentLang === 'zh';
+
+      return `
+        <section class="view-enter max-w-[1360px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-10">
+          <!-- Top Editorial Statement -->
+          <div class="max-w-3xl pb-14 md:pb-20 border-b border-[#E8E8E6]">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-4">About CLEYR Studio</div>
+            <h1 class="text-[26px] md:text-[40px] font-normal tracking-[0.06em] text-[#111111] leading-tight">
+              CLARITY IN LAYERS.<br />
+              <span class="text-[#6E6E6E] font-light">${isZh ? '以層序，致澄明。' : 'Order in structure, clarity in thought.'}</span>
+            </h1>
+          </div>
+
+          <!-- Two-Column Studio Profile (Modeled after jiyounkim.com/about.html) -->
+          <div class="py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 border-b border-[#E8E8E6]">
+            <!-- Left: Studio Visual & Founder -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="w-full aspect-[4/5] bg-[#F3F3F1] rounded-[2px] overflow-hidden flex items-center justify-center p-10">
+                <svg viewBox="0 0 320 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="400" fill="#F3F3F1"/>
+                  <!-- Minimal Architectural Layer Monolith -->
+                  <g stroke="#111111" stroke-width="1.2" fill="none">
+                    <rect x="65" y="75" width="190" height="14" fill="#111111"/>
+                    <rect x="65" y="105" width="190" height="14"/>
+                    <rect x="65" y="135" width="190" height="14"/>
+                    <rect x="65" y="165" width="190" height="14" fill="#D6D5D0" stroke="none"/>
+                    <rect x="65" y="165" width="190" height="14"/>
+                    <line x1="65" y1="225" x2="255" y2="225" stroke="#CCCCCC"/>
+                    <line x1="105" y1="225" x2="88" y2="305"/>
+                    <line x1="215" y1="225" x2="232" y2="305"/>
+                  </g>
+                  <text x="160" y="355" text-anchor="middle" fill="#8A8A86" font-family="Inter, sans-serif" font-size="10" letter-spacing="3">HSINCHU WORKSHOP · EST. 2026</text>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[16px] font-medium text-[#111111]">ChenLay</div>
+                <div class="text-[13px] text-[#6E6E6E] mt-0.5">Founder & Industrial Designer, CLEYR Studio™</div>
+                <div class="text-[12px] text-[#9A9A9A] mt-0.5">Hsinchu, Taiwan</div>
+              </div>
+            </div>
+
+            <!-- Right: Studio Philosophy & Three-Generation Woodworking Story -->
+            <div class="lg:col-span-7 space-y-6 text-[15px] leading-[1.95] text-[#222222] font-light">
+              ${isZh ? `
+                <p>CLEYR 層境是由工業與視覺設計師 ChenLay 於台灣新竹創立的桌面建築品牌。我們專注於透過嚴謹的物理分層與結構秩序，為當代數位創作者打造純粹、穩固且可進化的工作空間。</p>
+                <p>品牌的精神根源於創辦人家族三代的傳統神桌木作工坊。在傳統大木作的造物規矩裡，容不得毫釐歪斜與一絲搖晃——因為桌子立得端正，人的心才能安定。二十年後，我們將這份流淌於血液中的結構敬畏，轉譯為現代創作者每天面對十數小時的數位工作台。</p>
+                <p>我們拒絕速食家具的密集板與貼牌翻手模式。每一件 CLEYR 作品皆以 18mm 歐洲原生樺木積層材或家族窖藏台灣原木為骨幹，於新竹工作室親手完成 R9 圓角分層推修、180 至 400 號三階砂紙細磨與三道天然護木油塗裝，並於底部嵌入獨立限量編號銘牌。透過物理分層，理清繁複；以立體秩序，還原清晰。</p>
+              ` : `
+                <p>CLEYR is a desktop architecture studio founded by designer ChenLay in Hsinchu, Taiwan. We focus on translating rigorous spatial order and structural balance into modular workspace platforms for contemporary digital creators.</p>
+                <p>Our ethos is rooted in three generations of traditional Taiwanese altar woodworking. In traditional altar craftsmanship, absolute levelness and zero wobble are non-negotiable—because a steady table anchors a calm mind. CLEYR carries this generational discipline into the modern digital studio.</p>
+                <p>Rejecting disposable mass-produced furniture, every CLEYR platform is engineered from 18mm European birch plywood or aged Taiwanese timber, then hand-finished in our Hsinchu workshop through R9 edge routing, 180-to-400 grit progressive sanding, and three coats of natural oil—issued in strictly numbered 30-piece editions.</p>
+              `}
+            </div>
+          </div>
+
+          <!-- Structured Index: Craft & Process -->
+          <div class="py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-[#E8E8E6]">
+            <div class="lg:col-span-4 text-[12px] uppercase tracking-[0.14em] text-[#9A9A9A]">
+              ${isZh ? '工藝與流程 / Craft & Process' : 'Craft & Process'}
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 text-[13px]">
+              <div>
+                <div class="text-[11px] text-[#9A9A9A] mb-1.5">01</div>
+                <div class="font-medium text-[#111111] mb-2">${isZh ? '材料穩定性 Material Stability' : 'Material Stability'}</div>
+                <p class="text-[#6E6E6E] leading-relaxed">${isZh ? '18mm 歐洲原生樺木縱橫交錯高壓層積，抵消台灣潮濕氣候下的形變應力，搭配高抗磨消光美耐板。' : '18mm cross-laminated European birch core resists humidity warping, topped with high-wear matte laminate.'}</p>
+              </div>
+              <div>
+                <div class="text-[11px] text-[#9A9A9A] mb-1.5">02</div>
+                <div class="font-medium text-[#111111] mb-2">${isZh ? '手工完熟邊緣 Hand-Finished Edge' : 'Hand-Finished Edge'}</div>
+                <p class="text-[#6E6E6E] leading-relaxed">${isZh ? '裸露樺木多層斷面，手工分層推修 R9 圓角，經 180→240→400 號砂紙細磨與三道天然護木油拋光。' : 'Exposed birch layers hand-routed to R9, progressively sanded up to 400 grit, and finished with three coats of natural oil.'}</p>
+              </div>
+              <div>
+                <div class="text-[11px] text-[#9A9A9A] mb-1.5">03</div>
+                <div class="font-medium text-[#111111] mb-2">${isZh ? '磁吸抗剪力介面 Magnetic Shear-Resistant Joint' : 'Magnetic Shear-Resistant Joint'}</div>
+                <p class="text-[#6E6E6E] leading-relaxed">${isZh ? '底部 3mm 跑道形定位母槽吸收水平剪力，搭配三顆交錯極性磁鐵實現免工具秒速快拆與防呆歸位。' : '3mm recessed grooves neutralize lateral shear forces while alternating-polarity magnets enable tool-free locking.'}</p>
+              </div>
+              <div>
+                <div class="text-[11px] text-[#9A9A9A] mb-1.5">04</div>
+                <div class="font-medium text-[#111111] mb-2">${isZh ? '限量封存編號 Archive Edition' : 'Archive Edition'}</div>
+                <p class="text-[#6E6E6E] leading-relaxed">${isZh ? '每色限量 30 件，底部沉頭嵌入獨立編號背印銘牌（NO. 01/30），售罄後即封存該色號。' : 'Limited to 30 pieces per finish with a flush-mounted numbered plaque on the underside, archived upon sell-out.'}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structured Index: Collections -->
+          <div class="py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-[#E8E8E6]">
+            <div class="lg:col-span-4 text-[12px] uppercase tracking-[0.14em] text-[#9A9A9A]">
+              ${isZh ? '產品系列 / Collections' : 'Collections'}
+            </div>
+            <div class="lg:col-span-8 divide-y divide-[#E8E8E6] text-[13px]">
+              <div class="pb-5 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="font-medium text-[#111111]">Studio Collection</span>
+                <span class="text-[#6E6E6E]">${isZh ? '18mm 原色樺木積層骨骼 ＋ 限量色彩消光抗磨檯面' : '18mm Birch Core + Curated High-Wear Matte Laminate'}</span>
+              </div>
+              <div class="py-5 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="font-medium text-[#111111]">Heritage Collection</span>
+                <span class="text-[#6E6E6E]">${isZh ? '三代窖藏台灣檜木與台灣肖楠實木老料系列' : 'Aged Taiwanese Hinoki & Incense Cedar Solid Wood'}</span>
+              </div>
+              <div class="pt-5 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="font-medium text-[#111111]">Modular System</span>
+                <span class="text-[#6E6E6E]">${isZh ? '台灣新型專利磁吸可換式腳座與未來電子擴充生態系' : 'Patented Interchangeable Magnetic Leg & Electronic Ecosystem'}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structured Index: Studio Information -->
+          <div class="pt-14 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 text-[12px] uppercase tracking-[0.14em] text-[#9A9A9A]">
+              ${isZh ? '工作室資訊 / Studio Information' : 'Studio Information'}
+            </div>
+            <div class="lg:col-span-8 divide-y divide-[#E8E8E6] text-[13px]">
+              <div class="pb-4 flex justify-between"><span class="text-[#9A9A9A]">Location</span><span>Hsinchu, Taiwan</span></div>
+              <div class="py-4 flex justify-between"><span class="text-[#9A9A9A]">Founded</span><span>2026</span></div>
+              <div class="py-4 flex justify-between"><span class="text-[#9A9A9A]">Patent</span><span>Modular Magnetic Support Stand (TW Utility Model)</span></div>
+              <div class="pt-4 flex justify-between">
+                <span class="text-[#9A9A9A]">Inquiries</span>
+                <button onclick="copyText('studio@cleyr.tw', 'Copied studio@cleyr.tw')" class="underline underline-offset-4 hover:opacity-60">studio@cleyr.tw</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactView() {
+      const isZh = currentLang === 'zh';
+      return `
+        <section class="view-enter max-w-[1360px] mx-auto px-6 md:px-12 pt-14 md:pt-24 pb-20">
+          <div class="max-w-2xl">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-4">Contact</div>
+            <h1 class="text-[26px] md:text-[36px] font-normal text-[#111111] leading-snug">
+              ${isZh ? '合作洽詢、媒體採訪與限量典藏預購' : 'Press, collaborations, and studio inquiries.'}
+            </h1>
+
+            <div class="mt-14 border-t border-[#E8E8E6] divide-y divide-[#E8E8E6] text-[14px]">
+              <div class="py-6 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="text-[#9A9A9A]">Email</span>
+                <button onclick="copyText('studio@cleyr.tw', isZh ? '已複製 studio@cleyr.tw' : 'Copied studio@cleyr.tw')" class="text-[#111111] text-left sm:text-right underline underline-offset-4 hover:opacity-60">
+                  studio@cleyr.tw
+                </button>
+              </div>
+              <div class="py-6 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="text-[#9A9A9A]">Studio</span>
+                <span class="text-[#111111]">Hsinchu City, Taiwan (By Appointment)</span>
+              </div>
+              <div class="py-6 flex flex-col sm:flex-row sm:justify-between gap-2">
+                <span class="text-[#9A9A9A]">Social</span>
+                <div class="flex gap-6 text-[#111111]">
+                  <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:opacity-60">Instagram</a>
+                  <a href="https://threads.net" target="_blank" rel="noopener" class="hover:opacity-60">Threads</a>
+                  <a href="https://behance.net" target="_blank" rel="noopener" class="hover:opacity-60">Behance</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & LANGUAGE CONTROLS
+    // =========================================================================
+    function navigateTo(view) {
+      currentView = view;
+      renderCurrentView();
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderCurrentView();
+    }
+
+    function openWorkDetail(id) {
+      activeWorkId = id;
+      currentView = 'detail';
+      renderCurrentView();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      renderCurrentView();
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive = (currentView === target) || (currentView === 'detail' && target === 'works');
+        btn.classList.toggle('text-[#111111]', isActive);
+        btn.classList.toggle('font-medium', isActive);
+        btn.classList.toggle('text-[#6E6E6E]', !isActive);
+      });
+
+      const zhEl = document.getElementById('lang-zh-label');
+      const enEl = document.getElementById('lang-en-label');
+      if (zhEl && enEl) {
+        zhEl.className = currentLang === 'zh' ? 'font-medium text-[#111111]' : 'text-[#9A9A9A]';
+        enEl.className = currentLang === 'en' ? 'font-medium text-[#111111]' : 'text-[#9A9A9A]';
+      }
+    }
+
+    function updateStaticTranslations() {
+      const mobileLang = document.getElementById('lang-mobile-label');
+      if (mobileLang) mobileLang.textContent = currentLang === 'zh' ? '中文' : 'EN';
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      openIcon.classList.toggle('hidden', shouldOpen);
+      closeIcon.classList.toggle('hidden', !shouldOpen);
+    }
+
+    // =========================================================================
+    // 6. STUDIO CMS DRAWER LOGIC (ADD / EDIT / DUPLICATE / EXPORT)
+    // =========================================================================
+    let cmsGalleryDraft = [];
+
+    function openCMS(tab = 'form') {
+      document.getElementById('cms-backdrop').classList.remove('hidden');
+      document.getElementById('cms-drawer').classList.remove('translate-x-full');
+      document.getElementById('cms-count').textContent = works.length;
+      switchCMSTab(tab);
+      updateCMSPreview();
+    }
+
+    function closeCMS() {
+      document.getElementById('cms-backdrop').classList.add('hidden');
+      document.getElementById('cms-drawer').classList.add('translate-x-full');
+    }
+
+    function switchCMSTab(tab) {
+      ['form', 'manage', 'export'].forEach(t => {
+        document.getElementById(`cms-${t}-panel`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`cms-tab-${t}`);
+        btn.classList.toggle('border-[#111111]', t === tab);
+        btn.classList.toggle('text-[#111111]', t === tab);
+        btn.classList.toggle('font-medium', t === tab);
+        btn.classList.toggle('border-transparent', t !== tab);
+        btn.classList.toggle('text-[#6E6E6E]', t !== tab);
+      });
+      if (tab === 'manage') renderManageList();
+    }
+
+    function syncColorText() {
+      document.getElementById('cms-color-hex-text').value = document.getElementById('cms-color-hex').value.toUpperCase();
+    }
+
+    function syncColorPicker() {
+      const val = document.getElementById('cms-color-hex-text').value.trim();
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        document.getElementById('cms-color-hex').value = val;
+      }
+    }
+
+    function updateCMSPreview() {
+      const preview = document.getElementById('cms-live-preview');
+      const heroUrl = document.getElementById('cms-hero-url').value.trim();
+      const hex = document.getElementById('cms-color-hex').value;
+      const cat = document.getElementById('cms-category').value;
+
+      if (heroUrl) {
+        preview.innerHTML = `<img src="${heroUrl}" class="w-full h-full object-cover" alt="Preview" />`;
+      } else {
+        preview.innerHTML = renderProductSVG({
+          id: 'cms-preview',
+          category: cat,
+          colorHex: hex,
+          colorName: document.getElementById('cms-color-name').value || 'Preview',
+          colorCode: document.getElementById('cms-color-code').value || ''
+        }, false);
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleHeroFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 1400, 0.82);
+        document.getElementById('cms-hero-url').value = dataUrl;
+        updateCMSPreview();
+        showToast('已載入本機主圖');
+      } catch (e) {
+        showToast('圖片讀取失敗');
+      }
+    }
+
+    function clearHeroImage() {
+      document.getElementById('cms-hero-url').value = '';
+      updateCMSPreview();
+    }
+
+    function renderCMSGalleryList() {
+      const container = document.getElementById('cms-gallery-list');
+      if (cmsGalleryDraft.length === 0) {
+        container.innerHTML = `<div class="text-[12px] text-[#9A9A9A] py-2">尚未新增額外細節圖（留空亦可）。</div>`;
+        return;
+      }
+      container.innerHTML = cmsGalleryDraft.map((g, i) => `
+        <div class="p-3 border border-[#E8E8E6] rounded-md space-y-2 bg-[#FAFAFA]">
+          <div class="flex items-center justify-between text-[11px] text-[#6E6E6E]">
+            <span>細節圖 #${i + 1}</span>
+            <button type="button" onclick="removeCMSGalleryRow(${i})" class="text-red-500 hover:underline">移除</button>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" value="${g.image || ''}" oninput="cmsGalleryDraft[${i}].image = this.value" placeholder="圖片網址或右側上傳" class="flex-1 px-2.5 py-1.5 text-[12px] border border-[#E8E8E6] rounded bg-white" />
+            <label class="px-2.5 py-1.5 text-[11px] border border-[#111111] rounded cursor-pointer bg-white hover:bg-[#111111] hover:text-white">
+              上傳
+              <input type="file" accept="image/*" class="hidden" onchange="handleGalleryFileUpload(event, ${i})" />
+            </label>
+          </div>
+          <input type="text" value="${g.captionZh || ''}" oninput="cmsGalleryDraft[${i}].captionZh = this.value" placeholder="中文圖說" class="w-full px-2.5 py-1.5 text-[12px] border border-[#E8E8E6] rounded bg-white" />
+          <input type="text" value="${g.captionEn || ''}" oninput="cmsGalleryDraft[${i}].captionEn = this.value" placeholder="English caption" class="w-full px-2.5 py-1.5 text-[12px] border border-[#E8E8E6] rounded bg-white" />
+        </div>
+      `).join('');
+    }
+
+    function addCMSGalleryRow() {
+      cmsGalleryDraft.push({ type: 'svg-edge', image: '', captionZh: '', captionEn: '' });
+      renderCMSGalleryList();
+    }
+
+    function removeCMSGalleryRow(index) {
+      cmsGalleryDraft.splice(index, 1);
+      renderCMSGalleryList();
+    }
+
+    async function handleGalleryFileUpload(event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 1000, 0.8);
+        cmsGalleryDraft[index].image = dataUrl;
+        renderCMSGalleryList();
+        showToast('已載入細節照片');
+      } catch (e) {
+        showToast('圖片讀取失敗');
+      }
+    }
+
+    function resetCMSForm() {
+      document.getElementById('cms-id').value = '';
+      document.getElementById('cms-form-mode-label').textContent = '新增作品 / 顏色款式';
+      document.getElementById('cms-title-en').value = '';
+      document.getElementById('cms-title-zh').value = '';
+      document.getElementById('cms-category').value = 'Studio';
+      document.getElementById('cms-year').value = '2026';
+      document.getElementById('cms-status').value = 'Available';
+      document.getElementById('cms-edition').value = '30 PCS';
+      document.getElementById('cms-color-hex').value = '#6C7A6B';
+      document.getElementById('cms-color-hex-text').value = '#6C7A6B';
+      document.getElementById('cms-color-name').value = '';
+      document.getElementById('cms-color-code').value = '';
+      document.getElementById('cms-dimensions').value = '900 × 315 × 70 mm';
+      document.getElementById('cms-materials').value = '18mm European Birch Plywood, Matte Laminate';
+      document.getElementById('cms-hero-url').value = '';
+      document.getElementById('cms-copy-zh').value = '';
+      document.getElementById('cms-copy-en').value = '';
+      cmsGalleryDraft = [];
+      renderCMSGalleryList();
+      updateCMSPreview();
+    }
+
+    function editWorkInCMS(id, asDuplicate = false) {
+      const item = works.find(w => w.id === id);
+      if (!item) return;
+
+      document.getElementById('cms-id').value = asDuplicate ? '' : item.id;
+      document.getElementById('cms-form-mode-label').textContent = asDuplicate
+        ? `複製為新色款式（基底：${item.titleZh}）`
+        : `正在編輯：${item.titleZh}`;
+
+      document.getElementById('cms-title-en').value = asDuplicate ? item.titleEn + ' (New)' : item.titleEn;
+      document.getElementById('cms-title-zh').value = asDuplicate ? item.titleZh + '（新色）' : item.titleZh;
+      document.getElementById('cms-category').value = item.category;
+      document.getElementById('cms-year').value = item.year;
+      document.getElementById('cms-status').value = item.status;
+      document.getElementById('cms-edition').value = item.edition;
+      document.getElementById('cms-color-hex').value = item.colorHex;
+      document.getElementById('cms-color-hex-text').value = item.colorHex;
+      document.getElementById('cms-color-name').value = item.colorName;
+      document.getElementById('cms-color-code').value = item.colorCode;
+      document.getElementById('cms-dimensions').value = item.dimensions;
+      document.getElementById('cms-materials').value = item.materials;
+      document.getElementById('cms-hero-url').value = asDuplicate ? '' : (item.heroImage || '');
+      document.getElementById('cms-copy-zh').value = item.copyZh || '';
+      document.getElementById('cms-copy-en').value = item.copyEn || '';
+      cmsGalleryDraft = JSON.parse(JSON.stringify(item.gallery || []));
+      renderCMSGalleryList();
+      openCMS('form');
+    }
+
+    function handleCMSSave(event) {
+      event.preventDefault();
+      const existingId = document.getElementById('cms-id').value;
+      const titleEn = document.getElementById('cms-title-en').value.trim();
+      const titleZh = document.getElementById('cms-title-zh').value.trim();
+
+      const slug = existingId || (titleEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now().toString(36));
+
+      const entry = {
+        id: slug,
+        titleEn,
+        titleZh,
+        category: document.getElementById('cms-category').value,
+        year: document.getElementById('cms-year').value.trim() || '2026',
+        status: document.getElementById('cms-status').value,
+        edition: document.getElementById('cms-edition').value.trim() || '30 PCS',
+        colorHex: document.getElementById('cms-color-hex').value,
+        colorName: document.getElementById('cms-color-name').value.trim() || 'Custom Finish',
+        colorCode: document.getElementById('cms-color-code').value.trim(),
+        dimensions: document.getElementById('cms-dimensions').value.trim(),
+        materials: document.getElementById('cms-materials').value.trim(),
+        heroImage: document.getElementById('cms-hero-url').value.trim(),
+        copyZh: document.getElementById('cms-copy-zh').value.trim(),
+        copyEn: document.getElementById('cms-copy-en').value.trim(),
+        gallery: JSON.parse(JSON.stringify(cmsGalleryDraft))
+      };
+
+      if (existingId) {
+        const idx = works.findIndex(w => w.id === existingId);
+        if (idx !== -1) works[idx] = entry;
+      } else {
+        works.unshift(entry);
+      }
+
+      saveWorks();
+      document.getElementById('cms-count').textContent = works.length;
+      closeCMS();
+      openWorkDetail(entry.id);
+      showToast(existingId ? '已更新作品內容' : '已新增款式並發佈');
+    }
+
+    function renderManageList() {
+      const container = document.getElementById('cms-manage-list');
+      container.innerHTML = works.map(item => `
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background-color: ${item.colorHex};"></span>
+            <div class="truncate">
+              <div class="text-[13px] font-medium text-[#111111] truncate">${item.titleZh}</div>
+              <div class="text-[11px] text-[#9A9A9A]">${item.category} · ${item.year} · ${item.status}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 text-[12px]">
+            <button onclick="editWorkInCMS('${item.id}', false)" class="px-2.5 py-1 border border-[#E8E8E6] rounded hover:border-[#111111]">編輯</button>
+            <button onclick="editWorkInCMS('${item.id}', true)" class="px-2.5 py-1 border border-[#E8E8E6] rounded hover:border-[#111111]">複製為新色</button>
+            <button onclick="deleteWork('${item.id}')" class="px-2 py-1 text-[#9A9A9A] hover:text-red-600">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteWork(id) {
+      if (works.length <= 1) {
+        showToast('至少需保留一筆作品');
+        return;
+      }
+      works = works.filter(w => w.id !== id);
+      saveWorks();
+      document.getElementById('cms-count').textContent = works.length;
+      renderManageList();
+      if (activeWorkId === id) {
+        currentView = 'works';
+      }
+      renderCurrentView();
+      showToast('已刪除作品');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+    function hideResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+    function resetAllData() {
+      works = JSON.parse(JSON.stringify(INITIAL_WORKS));
+      saveWorks();
+      hideResetConfirm();
+      document.getElementById('cms-count').textContent = works.length;
+      renderManageList();
+      currentView = 'works';
+      renderCurrentView();
+      showToast('已恢復為預設 5 筆作品');
+    }
+
+    // Export / Import / Copy JS
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(works, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cleyr-catalog.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 cleyr-catalog.json');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            works = parsed;
+            saveWorks();
+            document.getElementById('cms-count').textContent = works.length;
+            renderCurrentView();
+            showToast('已成功匯入資料');
+          } else {
+            showToast('JSON 格式不正確');
+          }
+        } catch (err) {
+          showToast('無法解析 JSON 檔案');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyJSDataArray() {
+      const code = `const INITIAL_WORKS = ${JSON.stringify(works, null, 2)};`;
+      copyText(code, '已複製 INITIAL_WORKS 程式碼，可直接貼入 HTML 上架');
+    }
+
+    // =========================================================================
+    // 7. UTILITIES (CLIPBOARD & TOAST)
+    // =========================================================================
+    function copyText(text, message = 'Copied') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('複製失敗');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCMSGalleryList();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
